@@ -1,0 +1,66 @@
+import streamlit as st
+
+# إعدادات الصفحة
+st.set_page_config(page_title="لعبة مخمخ", page_icon="💡", layout="centered")
+
+# CSS لتنسيق واجهة اللعبة
+st.markdown("""
+    <style>
+    .main { text-align: center; direction: rtl; }
+    .stButton>button { width: 100%; border-radius: 20px; height: 3em; font-size: 20px; background-color: #f0f2f6; }
+    .brand-title { color: #FF4B4B; font-size: 40px; font-weight: bold; margin-bottom: 20px; }
+    </style>
+    """, unsafe_allow_status_code=True)
+
+# إدارة الحالة (State Management)
+if 'page' not in st.session_state:
+    st.session_state.page = 'home'
+
+# --- 1. الصفحة الرئيسية ---
+if st.session_state.page == 'home':
+    st.markdown("<div class='brand-title'>🧠 لعبة مخمخ 🧠</div>", unsafe_allow_status_code=True)
+    st.write("### اختر القسم الذي تريد البدء به:")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("👗 قسم الفاشن"):
+            st.session_state.page = 'fashion'
+            st.rerun()
+    with col2:
+        if st.button("🌟 من هو المشهور"):
+            st.session_state.page = 'celebrity'
+            st.rerun()
+
+# --- 2. قسم الفاشن (ألغاز الشنط) ---
+elif st.session_state.page == 'fashion':
+    st.title("👗 لغز الفاشن: ما هي الماركة؟")
+    
+    # قائمة الألغاز (استخدمت الروابط المنفصلة اللي اعتمدناها)
+    fashion_puzzles = [
+        {"img": "https://i.ibb.co/LztS8vM/chanel.jpg", "answer": "شانيل - Chanel"},
+        {"img": "https://i.ibb.co/f4pY4rS/hermes.jpg", "answer": "هيرميس - Hermès"},
+        {"img": "https://i.ibb.co/8Y766yX/miumiu.jpg", "answer": "ميو ميو - Miu Miu"}
+    ]
+    
+    # عرض لغز عشوائي أو حسب الترتيب (هنا بنعرض الأول كمثال)
+    current_p = fashion_puzzles[0] 
+    st.image(current_p['img'], caption="ركز في التفاصيل والبصمة...", use_column_width=True)
+    
+    if st.button("كشف البراند"):
+        st.success(f"الإجابة هي: {current_p['answer']}")
+    
+    if st.button("العودة للرئيسية"):
+        st.session_state.page = 'home'
+        st.rerun()
+
+# --- 3. قسم من هو المشهور ---
+elif st.session_state.page == 'celebrity':
+    st.title("🌟 لغز من هو المشهور؟")
+    st.info("هذا القسم قيد التجهيز.. بانتظار صور المشاهير المعدلة!")
+    
+    # مثال لكيفية العرض مستقبلاً
+    st.write("تظهر هنا صورة المشهور (مثلاً عيونه أو جزء من وجهه)")
+    
+    if st.button("العودة للرئيسية"):
+        st.session_state.page = 'home'
+        st.rerun()
